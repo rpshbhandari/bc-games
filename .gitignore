@@ -1,0 +1,7 @@
+# Each game is its own git repo
+games/*
+!games/.gitkeep
+
+# OS / editor
+.DS_Store
+.claude/settings.local.json

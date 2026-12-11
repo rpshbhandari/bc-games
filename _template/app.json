@@ -1,0 +1,35 @@
+{
+  "id": "__APP_ID__",
+  "name": "BC __GAME_TITLE__ Game",
+  "publisher": "Rupesh Bhandari",
+  "version": "1.0.0.0",
+  "brief": "Playable __GAME_TITLE__ inside Microsoft Dynamics 365 Business Central",
+  "description": "Built on AL-Starter ControlAddIn (MIT, Erik Hougaard).",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "https://rupeshbhandari.com.np",
+  "logo": "",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "29.0.0.0",
+  "idRanges": [
+    {
+      "from": __ID_FROM__,
+      "to": __ID_TO__
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "resourceFolders": [
+    "Resources"
+  ],
+  "runtime": "18.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

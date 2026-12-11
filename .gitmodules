@@ -1,0 +1,3 @@
+[submodule "_vendor/AL-StarterControlAddIn"]
+	path = _vendor/AL-StarterControlAddIn
+	url = https://github.com/hougaard/AL-StarterControlAddIn
