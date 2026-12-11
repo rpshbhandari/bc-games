@@ -61,7 +61,7 @@ window.Game = (function () {
             target: randomPoint()
         };
         bindOnce();
-        ui.overlay.addEventListener('click', onOverlayClick); // new element after each SetHtml
+        ui.overlay.onclick = onOverlayClick; // assigned, not added: StartGame can run again on the same elements
         if (observer) observer.disconnect();
         observer = new ResizeObserver(resize);
         observer.observe(ui.stage);

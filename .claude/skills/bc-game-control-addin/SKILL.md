@@ -90,7 +90,7 @@ The add-in is an iframe and only gets keys while it has focus.
 - Esc: if the game uses it (pause, close a popup), `preventDefault()` it; the key forwarder then won't close the BC page. If the game doesn't handle it, let it through.
 - Don't use F1–F12 or Alt+letter/digit as game keys; the forwarder sends them to BC. If a game really needs one, return `null` for it in `classify`, and note that local change in the game's README, because it breaks the "identical to upstream" rule.
 - Arrow keys, WASD, Space, Enter, letters without Alt and P are free for the game.
-- Bind `document`/`window` listeners once (a flag on `window`). Elements inside the content are replaced by every `SetHtml`, so their listeners must be attached again on each start.
+- Bind `document`/`window` listeners once (a flag on `window`). For elements inside the content, **assign** handlers in `start()` (`el.onclick = …`), never `addEventListener`: `SetHtml` replaces the elements, but New Game and Play again call `StartGame` again on the *same* elements, and added listeners stack (one Undo click undoing three moves).
 
 ### Drawing
 

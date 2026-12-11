@@ -34,6 +34,9 @@ git submodule update --init
 | Game | Folder | Object IDs | Version | Notes |
 |------|--------|-----------|---------|-------|
 | 2048 | [games/bc-2048-game](games/bc-2048-game) | 80500–80507 | 1.1.0.0 | Moved from 50148–50155. Publishing over 1.0 with `ForceSync` drops the old leaderboard scores |
+| Warehouse Rush | [games/bc-warehouse-rush-game](games/bc-warehouse-rush-game) | 80508–80515 | 1.0.0.0 | Real-time. Drive a forklift, pick shelf items, ship sales orders at the dock before they expire. Arrows/WASD, Space puts back an item. |
+| Reconcile | [games/bc-reconcile-game](games/bc-reconcile-game) | 80516–80523 | 1.0.0.0 | Timed memory game. Match bank statement lines to ledger entries; look-alike amounts, streak multiplier, bigger boards each round. Mouse or arrows + Space. |
+| Posting Sprint | [games/bc-posting-sprint-game](games/bc-posting-sprint-game) | 80524–80531 | 1.0.0.0 | Reflex game on real debit/credit rules. Post falling journal lines to Debit (←/A) or Credit (→/D) before they hit the ledger. |
 
 ## Adding a new game
 

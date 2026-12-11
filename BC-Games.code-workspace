@@ -1,7 +1,25 @@
 {
   "folders": [
-    { "path": "games/bc-2048-game", "name": "2048" },
-    { "path": ".", "name": "BC-Games (template, scripts, skill)" }
+    {
+      "path": "games/bc-2048-game",
+      "name": "2048"
+    },
+    {
+      "path": "games/bc-warehouse-rush-game",
+      "name": "Warehouse Rush"
+    },
+    {
+      "path": "games/bc-reconcile-game",
+      "name": "Reconcile"
+    },
+    {
+      "path": "games/bc-posting-sprint-game",
+      "name": "Posting Sprint"
+    },
+    {
+      "path": ".",
+      "name": "BC-Games (template, scripts, skill)"
+    }
   ],
   "settings": {
     "al.enableCodeAnalysis": true
