@@ -40,6 +40,10 @@ Start every new game with `./new-game.sh <slug> "<Title>"`. Do not hand-copy the
 
 **Difference from upstream:** the starter's guide says to bind new procedures at the bottom of `starter.js`. Here they go at the bottom of `game.js`, so `starter.js` stays identical to upstream and can be refreshed.
 
+### Never commit `launch.json`
+
+`.vscode/launch.json` holds the developer's tenant ID and sandbox name. Every game's `.gitignore` excludes it (the template's does too); `new-game.sh` still copies a starter `launch.json` for local use. Never `git add -f` it, and check `git status` before committing a game.
+
 ### Naming and IDs
 
 - Namespace `RupeshBhandari.BCGames.<GameId>` on every `.al` file. Object names start with the GameId (`"Snake AddIn"`, `"Snake Score"`); two games installed together must not share names.
