@@ -93,6 +93,8 @@ The add-in is an iframe and only gets keys while it has focus.
 
 ### Text
 
+Every game page has a **How to Play** action that shows `Captions.HowToPlay()` in a `Message`. Write the rules in the captions codeunit's `HowToPlayLbl`: goal, numbered steps for the controls, how points and losing work, one tip. In that label `\` is a line break, and `%` or `#` must not appear (a `Message` reads them as fields). Keep it under about 900 characters, and put the longer version, with a "what's on the screen" table if the game has a map or symbols, in `HOW-TO-PLAY.md`. Players who don't already know the genre must be able to play from these alone.
+
 Every word a player reads (HUD labels, overlay titles, button text, help line, "You scored %1") is a Label in the captions codeunit. In HTML use `data-caption`. In JS use `StarterAddIn.caption('key', values…)`. Numbers and scores written with `textContent` are not captions.
 
 ### Height
@@ -112,7 +114,7 @@ Fields 1–5 of the table are the old `Leaderboard 2048` fields, kept so install
 1. `./new-game.sh <slug> "<Title>"`. It creates the game folder and HTML, takes IDs, and registers the game in the enum and on the launcher.
 2. Design the contract: what AL sends in `StartGame` settings and what `OnGameOver` returns. Update the `controladdin`, the bindings at the bottom of `game.js`, and the page together. Set the `AddResult` detail key if the result has a number worth keeping.
 3. Replace the sample game in `game.js` (`update`, `render`, `MOVE_KEYS`, the round rules) and the markup in `Resources/html/<slug>.html`. Keep the structure: `start/run/pause/resume/end`, `bindOnce`, assigned element handlers, focus overlay, resize handling.
-4. Add a Label to the game's captions codeunit for every new text, and a ToolTip to its launcher action in `BCGames.Page.al`.
+4. Add a Label to the game's captions codeunit for every new text, write the rules in `HowToPlayLbl`, add the game's section to `HOW-TO-PLAY.md`, and give its launcher action in `BCGames.Page.al` a ToolTip and a fitting Image.
 5. Add a row to the games table in `README.md`, then check your work.
 
 ## Checking your work

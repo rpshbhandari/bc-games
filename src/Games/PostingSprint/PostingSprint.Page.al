@@ -80,11 +80,24 @@ page 80505 "Posting Sprint Game"
                         CurrPage.Game.PauseGame();
                 end;
             }
+            action(HowToPlay)
+            {
+                Caption = 'How to Play';
+                ToolTip = 'Shows the rules and controls of this game.';
+                Image = Help;
+                ApplicationArea = All;
+
+                trigger OnAction()
+                begin
+                    Message(Captions.HowToPlay());
+                end;
+            }
         }
         area(Promoted)
         {
             actionref(NewGame_Promoted; NewGame) { }
             actionref(Pause_Promoted; Pause) { }
+            actionref(HowToPlay_Promoted; HowToPlay) { }
         }
     }
 

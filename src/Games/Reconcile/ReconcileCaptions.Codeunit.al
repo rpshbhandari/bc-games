@@ -24,6 +24,12 @@ codeunit 80503 "Reconcile Captions"
         Captions.Add('controls', ControlsLbl);
     end;
 
+    /// <summary>The rules, shown by the page's How to Play action. '\' is a line break in a Message.</summary>
+    procedure HowToPlay(): Text
+    begin
+        exit(HowToPlayLbl);
+    end;
+
     var
         TitleLbl: Label 'Reconcile';
         ScoreLbl: Label 'Score';
@@ -42,4 +48,5 @@ codeunit 80503 "Reconcile Captions"
         FinalScoreLbl: Label 'You scored %1 and balanced %2 rounds', Comment = '%1 = score, %2 = rounds completed';
         PlayAgainLbl: Label 'Play again';
         ControlsLbl: Label 'Click a card, or use the arrow keys and Space. P to pause.';
+        HowToPlayLbl: Label 'GOAL: Match every bank statement line with the ledger entry for the same amount before time runs out.\\1. Click a card, or use the arrow keys and Space, to turn it over. Turn over two.\2. A Bank card and a Ledger card with the same amount are a match and stay face up.\3. Each match scores 10 times your streak. Matches in a row raise the streak up to x5.\4. A wrong pair turns back over, resets the streak and costs 3 seconds.\5. Clear the board for a bonus, 20 more seconds and a bigger board.\\You start with 60 seconds. The game ends when the clock reaches zero.\\TIP: Look-alike amounts (1,250.00 and 1,520.00) are there to trick you. Read every digit.', Comment = 'Shown in a message. Each backslash is a line break.';
 }

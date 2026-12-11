@@ -28,6 +28,12 @@ codeunit 80504 "PostingSprint Captions"
         Captions.Add('controls', ControlsLbl);
     end;
 
+    /// <summary>The rules, shown by the page's How to Play action. '\' is a line break in a Message.</summary>
+    procedure HowToPlay(): Text
+    begin
+        exit(HowToPlayLbl);
+    end;
+
     var
         TitleLbl: Label 'Posting Sprint';
         ScoreLbl: Label 'Score';
@@ -50,4 +56,5 @@ codeunit 80504 "PostingSprint Captions"
         FinalScoreLbl: Label 'You scored %1 with %2 correct postings', Comment = '%1 = score, %2 = number of correct postings';
         PlayAgainLbl: Label 'Play again';
         ControlsLbl: Label 'Left arrow or A posts to Debit, right arrow or D posts to Credit. You can also click the sides. P to pause.';
+        HowToPlayLbl: Label 'GOAL: Post each falling journal line to the correct side before it lands.\\1. Left arrow or A posts to Debit. Right arrow or D posts to Credit. You can also click the sides.\2. You always post the lowest line.\\THE RULE:\Asset or Expense increase: Debit. Decrease: Credit.\Liability, Equity or Revenue increase: Credit. Decrease: Debit.\\POINTS: 10 times your streak (up to x5) for each correct posting.\A wrong side or a line that lands costs a heart. Lose 3 and the auditors end the game.\Lines fall faster as you go.', Comment = 'Shown in a message. Each backslash is a line break.';
 }

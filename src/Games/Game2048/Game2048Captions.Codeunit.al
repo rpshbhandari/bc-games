@@ -16,6 +16,12 @@ codeunit 80501 "Game2048 Captions"
         Captions.Add('tryAgain', TryAgainLbl);
     end;
 
+    /// <summary>The rules, shown by the page's How to Play action. '\' is a line break in a Message.</summary>
+    procedure HowToPlay(): Text
+    begin
+        exit(HowToPlayLbl);
+    end;
+
     var
         TitleLbl: Label '2048', Locked = true;
         ScoreLbl: Label 'Score';
@@ -26,4 +32,5 @@ codeunit 80501 "Game2048 Captions"
         GameOverLbl: Label 'Game over!';
         ReachedLbl: Label 'You reached %1!', Comment = '%1 = the highest tile, e.g. 2048';
         TryAgainLbl: Label 'Try again';
+        HowToPlayLbl: Label 'GOAL: Merge tiles to make a 2048 tile, then keep going.\\1. Click the board, then slide all tiles with the arrow keys or W A S D.\2. Two tiles with the same number merge into one with double the value, and you score that value.\3. After every move a new 2 (sometimes a 4) appears.\4. Ctrl+Z or Undo takes back a move, up to 20 moves.\\The game ends when the board is full and no neighbouring tiles match.\\TIP: Keep your biggest tile in a corner and build toward it.', Comment = 'Shown in a message. Each backslash is a line break.';
 }

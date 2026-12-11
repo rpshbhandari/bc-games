@@ -1,0 +1,148 @@
+/* Due Date styles. Base styles for the iframe document are in starter.css. */
+.game {
+    --accent: #0078d4;
+    --zone: rgba(0, 120, 212, 0.12);
+    --perfect: #107c10;
+    --good: #0078d4;
+    --bad: #d13438;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 8px;
+    padding: 8px;
+    box-sizing: border-box;
+    outline: none;
+    user-select: none;
+}
+
+.game:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.hud { display: flex; gap: 24px; font-size: 16px; align-items: center; }
+.hud .cash { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.cash-bar { width: 140px; height: 10px; background: #edebe9; border-radius: 5px; overflow: hidden; }
+#cash-fill { display: block; height: 100%; width: 100%; background: var(--perfect); transition: width 0.15s; }
+#cash-fill.low { background: var(--bad); }
+
+.board {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    border-radius: 8px;
+    background: #faf9f8;
+    overflow: hidden;
+}
+
+/* The collection zone on the left, where invoices are due */
+.today {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 15%;
+    background: var(--zone);
+    border-right: 3px solid var(--accent);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent);
+    box-sizing: border-box;
+}
+
+.lanes { position: absolute; inset: 24px 0 0 0; display: flex; flex-direction: column; }
+
+.lane {
+    position: relative;
+    flex: 1;
+    border-top: 1px dashed #e1dfdd;
+}
+
+.lane-key {
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: #fff;
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    z-index: 1;
+}
+
+.lane.pressed .lane-key { background: var(--accent); color: #fff; }
+
+.invoice {
+    position: absolute;
+    top: 50%;
+    width: 13%;
+    min-width: 70px;
+    transform: translate(-50%, -50%);
+    padding: 6px 4px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    background: #fff;
+    border: 2px solid #8a8886;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: opacity 0.2s;
+}
+
+.invoice.done { opacity: 0; }
+.invoice.perfect { border-color: var(--perfect); background: #dff6dd; }
+.invoice.good { border-color: var(--good); background: #deecf9; }
+.invoice.missed { border-color: var(--bad); background: #fde7e9; }
+
+.judgement {
+    position: absolute;
+    left: 20%;
+    top: 4px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 700;
+    background: var(--perfect);
+}
+
+.judgement.good { background: var(--good); }
+.judgement.bad { background: var(--bad); }
+.judgement[hidden] { display: none; }
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.92);
+    cursor: pointer;
+    z-index: 2;
+}
+
+.overlay[hidden] { display: none; }
+.overlay-title { margin: 0; font-size: 24px; font-weight: 600; }
+.overlay-text { margin: 0; max-width: 460px; }
+
+.overlay button {
+    padding: 6px 16px;
+    font: inherit;
+    color: #fff;
+    background: var(--accent);
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.help { color: #605e5c; font-size: 12px; }

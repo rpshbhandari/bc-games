@@ -17,6 +17,12 @@ codeunit __CAPTIONS_ID__ "__GAME_ID__ Captions"
         Captions.Add('controls', ControlsLbl);
     end;
 
+    /// <summary>The rules, shown by the page's How to Play action. '\' is a line break in a Message.</summary>
+    procedure HowToPlay(): Text
+    begin
+        exit(HowToPlayLbl);
+    end;
+
     var
         TitleLbl: Label '__GAME_TITLE__';
         ScoreLbl: Label 'Score';
@@ -28,4 +34,5 @@ codeunit __CAPTIONS_ID__ "__GAME_ID__ Captions"
         FinalScoreLbl: Label 'You scored %1', Comment = '%1 = the final score';
         PlayAgainLbl: Label 'Play again';
         ControlsLbl: Label 'Arrow keys or WASD to move, P to pause';
+        HowToPlayLbl: Label 'GOAL: Collect the squares before time runs out.\\1. Click the game, then move with the arrow keys or W A S D.\2. Touch a square to collect it.\3. P or Esc pauses.', Comment = 'Shown in a message. Each backslash is a line break. Replace with the real rules of the game.';
 }

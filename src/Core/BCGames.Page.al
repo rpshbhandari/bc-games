@@ -58,6 +58,30 @@ page 80500 "BC Games"
                 ApplicationArea = All;
                 RunObject = page "Posting Sprint Game";
             }
+            action(PlayCycleCount)
+            {
+                Caption = 'Cycle Count';
+                ToolTip = 'Count the items in each warehouse bin before it closes.';
+                Image = CalculateInventory;
+                ApplicationArea = All;
+                RunObject = page "Cycle Count Game";
+            }
+            action(PlayDueDate)
+            {
+                Caption = 'Due Date';
+                ToolTip = 'Collect invoices right on their due date, rhythm-game style.';
+                Image = Payment;
+                ApplicationArea = All;
+                RunObject = page "Due Date Game";
+            }
+            action(PlayApplyEntries)
+            {
+                Caption = 'Apply Entries';
+                ToolTip = 'Apply open invoices that add up to exactly the payment received.';
+                Image = ApplyEntries;
+                ApplicationArea = All;
+                RunObject = page "Apply Entries Game";
+            }
             // new-game.sh: actions above this line
         }
         area(Promoted)
@@ -70,6 +94,9 @@ page 80500 "BC Games"
                 actionref(PlayWarehouseRush_Promoted; PlayWarehouseRush) { }
                 actionref(PlayReconcile_Promoted; PlayReconcile) { }
                 actionref(PlayPostingSprint_Promoted; PlayPostingSprint) { }
+                actionref(PlayCycleCount_Promoted; PlayCycleCount) { }
+                actionref(PlayDueDate_Promoted; PlayDueDate) { }
+                actionref(PlayApplyEntries_Promoted; PlayApplyEntries) { }
                 // new-game.sh: actionrefs above this line
             }
         }
