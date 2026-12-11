@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <!-- No user-visible text here: every text comes from the Game2048 Captions codeunit. -->
+    <div class="board-area">
+        <div id="game-wrapper" tabindex="0">
+            <div class="header">
+                <div class="title" data-caption="title"></div>
+                <div class="scores">
+                    <div class="score-box"><span class="label" data-caption="score"></span><span class="value" id="score">0</span></div>
+                    <div class="score-box"><span class="label" data-caption="best"></span><span class="value" id="best">0</span></div>
+                </div>
+            </div>
+            <div class="toolbar">
+                <div class="subtitle" data-caption="controls"></div>
+                <button type="button" id="undo-btn" data-caption="undo" disabled></button>
+            </div>
+            <div id="grid-container"></div>
+            <div id="focus-hint" data-caption="clickToPlay"></div>
+            <div id="overlay" hidden>
+                <div id="overlay-msg"></div>
+                <button type="button" id="retry-btn" data-message="new-game" data-caption="tryAgain"></button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,8 +1,4 @@
-# Each game is its own git repo
-games/*
-!games/.gitkeep
-
-# AL build outputs and downloaded symbols (anywhere in the workspace)
+# AL build outputs and downloaded symbols
 *.app
 .alpackages/
 .snapshots/
@@ -11,8 +7,8 @@ rad.json
 *.g.xlf
 TestResults*.xml
 
-# VS Code: personal launch settings stay local
-/.vscode/launch.json
+# Personal launch settings (contain tenant and sandbox)
+.vscode/launch.json
 
 # OS / editor
 .DS_Store

@@ -1,0 +1,106 @@
+namespace RupeshBhandari.BCGames;
+
+page __PAGE_ID__ "__GAME_TITLE__ Game"
+{
+    PageType = Card;
+    Caption = '__GAME_TITLE__';
+    UsageCategory = Tasks;
+    ApplicationArea = All;
+    AdditionalSearchTerms = 'game,play,bc games';
+
+    layout
+    {
+        area(Content)
+        {
+            usercontrol(Game; "__GAME_ID__ AddIn")
+            {
+                ApplicationArea = All;
+
+                trigger OnControlReady()
+                begin
+                    // Push everything here: it also runs when BC recreates the control.
+                    AddInReady := true;
+                    CurrPage.Game.SetCaptions(Captions.Get());
+                    CurrPage.Game.SetHtml(Resources.GetText('html/__SLUG__.html'));
+                    CurrPage.Game.FillParent(10);
+                    StartNewGame();
+                end;
+
+                trigger OnGameOver(Result: JsonObject)
+                var
+                    GameScore: Record "BC Game Score";
+                begin
+                    GameScore.AddResult(Enum::"BC Game"::"__GAME_TITLE__", Result, '');
+                    CurrPage.TopScores.Page.Update(false);
+                end;
+
+                trigger OnMessage(Name: Text; Data: JsonObject)
+                begin
+                    case Name of
+                        'new-game':
+                            StartNewGame();
+                    end;
+                end;
+            }
+        }
+        area(FactBoxes)
+        {
+            part(TopScores; "BC Game Leaderboard")
+            {
+                ApplicationArea = All;
+                SubPageView = where(Game = const("__GAME_TITLE__"));
+            }
+        }
+    }
+
+    actions
+    {
+        area(Processing)
+        {
+            action(NewGame)
+            {
+                Caption = 'New Game';
+                Image = Refresh;
+                ApplicationArea = All;
+
+                trigger OnAction()
+                begin
+                    StartNewGame();
+                end;
+            }
+            action(Pause)
+            {
+                Caption = 'Pause';
+                Image = Stop;
+                ApplicationArea = All;
+
+                trigger OnAction()
+                begin
+                    if AddInReady then
+                        CurrPage.Game.PauseGame();
+                end;
+            }
+        }
+        area(Promoted)
+        {
+            actionref(NewGame_Promoted; NewGame) { }
+            actionref(Pause_Promoted; Pause) { }
+        }
+    }
+
+    local procedure StartNewGame()
+    var
+        GameScore: Record "BC Game Score";
+        Settings: JsonObject;
+    begin
+        if not AddInReady then
+            exit;
+        Settings.Add('bestScore', GameScore.GetBestScore(Enum::"BC Game"::"__GAME_TITLE__"));
+        CurrPage.Game.StartGame(Settings);
+    end;
+
+    var
+        Resources: Codeunit "BC Games Resources";
+        Captions: Codeunit "__GAME_ID__ Captions";
+        AddInReady: Boolean;
+}

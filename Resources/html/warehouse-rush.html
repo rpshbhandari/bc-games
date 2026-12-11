@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <!-- No user-visible text here: every text comes from the WarehouseRush Captions codeunit. -->
+    <div class="game" id="game" tabindex="0">
+        <header class="hud">
+            <span class="hud-item"><span data-caption="score"></span> <b id="score">0</b></span>
+            <span class="hud-item"><span data-caption="best"></span> <b id="best">0</b></span>
+            <span class="hud-item"><span data-caption="shipped"></span> <b id="shipped">0</b></span>
+            <span class="hud-item lives" id="lives"></span>
+        </header>
+        <div class="main">
+            <div class="stage" id="stage">
+                <canvas id="board"></canvas>
+                <div class="overlay" id="overlay">
+                    <p class="overlay-title" id="overlay-title"></p>
+                    <p class="overlay-text" id="overlay-text"></p>
+                    <button type="button" id="play-again" data-message="new-game" data-caption="playAgain" hidden></button>
+                </div>
+            </div>
+            <aside class="orders">
+                <h3 data-caption="orders"></h3>
+                <div id="order-list"></div>
+            </aside>
+        </div>
+        <footer class="help" data-caption="controls"></footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <!-- No user-visible text here: every text comes from the Reconcile Captions codeunit. -->
+    <div class="game" id="game" tabindex="0">
+        <header class="hud">
+            <span class="hud-item"><span data-caption="score"></span> <b id="score">0</b></span>
+            <span class="hud-item"><span data-caption="best"></span> <b id="best">0</b></span>
+            <span class="hud-item"><span data-caption="round"></span> <b id="round">1</b></span>
+            <span class="hud-item"><span data-caption="streak"></span> <b id="streak">x1</b></span>
+            <span class="hud-item time"><span data-caption="time"></span> <b id="time">0</b></span>
+        </header>
+        <div class="time-bar"><div id="time-fill"></div></div>
+        <div class="stage" id="stage">
+            <div class="cards" id="cards"></div>
+            <div class="overlay" id="overlay">
+                <p class="overlay-title" id="overlay-title"></p>
+                <p class="overlay-text" id="overlay-text"></p>
+                <button type="button" id="play-again" data-message="new-game" data-caption="playAgain" hidden></button>
+            </div>
+        </div>
+        <footer class="help" data-caption="controls"></footer>
+    </div>
+</body>
+</html>

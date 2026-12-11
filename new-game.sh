@@ -1,73 +1,88 @@
 #!/usr/bin/env bash
-# Create a new BC game from _template.
+# Adds a new game to the BC Games app.
 # Usage: ./new-game.sh <slug> "<Title>"     e.g. ./new-game.sh snake "Snake"
+#
+# Creates src/Games/<GameId>/ (control add-in, page, captions, game.js, game.css)
+# and Resources/html/<slug>.html from _template, takes the next free page and
+# codeunit IDs in 80500-80800, and registers the game in the "BC Game" enum
+# and on the BC Games launcher page.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 SLUG="${1:?usage: ./new-game.sh <slug> \"<Title>\"}"
 TITLE="${2:?usage: ./new-game.sh <slug> \"<Title>\"}"
-BLOCK=8         # object IDs reserved per game
-POOL_FROM=80500 # all BC games share this ID pool
-POOL_TO=80800
-
-DEST="$ROOT/games/bc-$SLUG-game"
-[ -e "$DEST" ] && { echo "Already exists: $DEST"; exit 1; }
-
-# Next free ID block = highest "to" across all games + 1
-FROM=$(python3 - "$ROOT/games" "$POOL_FROM" <<'PY'
-import json, sys, glob, os
-hi = int(sys.argv[2]) - 1
-for f in glob.glob(os.path.join(sys.argv[1], "*", "app.json")):
-    with open(f, encoding="utf-8-sig") as fh:
-        for r in json.load(fh).get("idRanges", []):
-            hi = max(hi, r["to"])
-print(hi + 1)
-PY
-)
-TO=$((FROM + BLOCK - 1))
-[ "$TO" -le "$POOL_TO" ] || { echo "ID pool $POOL_FROM-$POOL_TO is full (next block would be $FROM-$TO)"; exit 1; }
 GAME_ID="$(echo "$TITLE" | tr -cd '[:alnum:]')"
-APP_ID="$(uuidgen | tr '[:upper:]' '[:lower:]')"
+[[ "$GAME_ID" =~ ^[A-Za-z] ]] || GAME_ID="Game$GAME_ID"
+DEST="$ROOT/src/Games/$GAME_ID"
+HTML="$ROOT/Resources/html/$SLUG.html"
+[ -e "$DEST" ] && { echo "Already exists: $DEST"; exit 1; }
+[ -e "$HTML" ] && { echo "Already exists: $HTML"; exit 1; }
 
-VENDOR="$ROOT/_vendor/AL-StarterControlAddIn/src/ControlAddIn"
-[ -d "$VENDOR" ] || { echo "Missing $VENDOR - run: git submodule update --init"; exit 1; }
+python3 - "$ROOT" "$SLUG" "$TITLE" "$GAME_ID" <<'PY'
+import glob, os, re, sys, json
+root, slug, title, game_id = sys.argv[1:]
+src = os.path.join(root, "src")
+al = {f: open(f).read() for f in glob.glob(os.path.join(src, "**", "*.al"), recursive=True)}
+alltext = "\n".join(al.values())
 
-cp -R "$ROOT/_template" "$DEST"
+r = json.load(open(os.path.join(root, "app.json")))["idRanges"][0]
+def next_id(kind):
+    used = [int(n) for n in re.findall(r"^%s (\d+) " % kind, alltext, re.M)]
+    n = max(used + [r["from"] - 1]) + 1
+    if n > r["to"]:
+        sys.exit(f"No free {kind} ID left in {r['from']}-{r['to']}")
+    return n
+page_id, captions_id = next_id("page"), next_id("codeunit")
 
-# Starter plumbing, unchanged from upstream
-mkdir -p "$DEST/src/ControlAddIn/js" "$DEST/src/ControlAddIn/css"
-cp "$VENDOR"/js/{height,keyforwarder,starter,startup}.js "$DEST/src/ControlAddIn/js/"
-cp "$VENDOR"/css/starter.css "$DEST/src/ControlAddIn/css/"
-"$ROOT/notices.sh" "$DEST"
+if re.search(r'"%s"' % re.escape(title), alltext.split('enum 80500')[1] if 'enum 80500' in alltext else ""):
+    sys.exit(f'A game called "{title}" is already in the "BC Game" enum')
 
-# Rename files named after the game
-find "$DEST" -depth -name '*__GAME_ID__*' | while read -r f; do
-  mv "$f" "$(dirname "$f")/$(basename "$f" | sed "s/__GAME_ID__/$GAME_ID/g")"
-done
+subs = {"__GAME_ID__": game_id, "__GAME_TITLE__": title, "__SLUG__": slug,
+        "__PAGE_ID__": str(page_id), "__CAPTIONS_ID__": str(captions_id)}
+def fill(text):
+    for k, v in subs.items():
+        text = text.replace(k, v)
+    return text
 
-# Fill placeholders (the starter's own files contain none)
-find "$DEST" -type f \( -name '*.al' -o -name '*.json' -o -name '*.html' -o -path '*/src/Game/*' \) -print0 |
-  xargs -0 sed -i '' \
-    -e "s/__APP_ID__/$APP_ID/g" \
-    -e "s/__GAME_TITLE__/$TITLE/g" \
-    -e "s/__GAME_ID__/$GAME_ID/g" \
-    -e "s/__ID_FROM__/$FROM/g" \
-    -e "s/__ID_NEXT__/$((FROM + 1))/g" \
-    -e "s/__ID_TO__/$TO/g"
+tpl = os.path.join(root, "_template")
+dest = os.path.join(src, "Games", game_id)
+os.makedirs(dest)
+out = {
+    "AddIn.ControlAddIn.al.tmpl": f"{game_id}AddIn.ControlAddIn.al",
+    "Captions.Codeunit.al.tmpl": f"{game_id}Captions.Codeunit.al",
+    "Game.Page.al.tmpl": f"{game_id}.Page.al",
+    "game.js": "game.js",
+    "game.css": "game.css",
+}
+for t, name in out.items():
+    open(os.path.join(dest, name), "w").write(fill(open(os.path.join(tpl, t)).read()))
+open(os.path.join(root, "Resources", "html", f"{slug}.html"), "w").write(fill(open(os.path.join(tpl, "game.html")).read()))
 
-git -C "$DEST" init -q
+# Register in the enum (next ordinal) and on the launcher page
+enum_file = os.path.join(src, "Core", "BCGame.Enum.al")
+e = open(enum_file).read()
+ordinal = max(int(n) for n in re.findall(r"value\((\d+);", e)) + 1
+e = e.replace("    // new-game.sh: enum values above this line",
+              f"    value({ordinal}; \"{title}\") {{ Caption = '{title}'; }}\n    // new-game.sh: enum values above this line")
+open(enum_file, "w").write(e)
 
-# Add the game to the VS Code workspace
-python3 - "$ROOT/BC-Games.code-workspace" "games/bc-$SLUG-game" "$TITLE" <<'PY2'
-import json, sys
-path, folder, name = sys.argv[1:]
-ws = json.load(open(path))
-games = [f for f in ws["folders"] if f["path"].startswith("games/")]
-rest = [f for f in ws["folders"] if not f["path"].startswith("games/")]
-ws["folders"] = games + [{"path": folder, "name": name}] + rest
-json.dump(ws, open(path, "w"), indent=2)
-PY2
+launcher = os.path.join(src, "Core", "BCGames.Page.al")
+p = open(launcher).read()
+p = p.replace("            // new-game.sh: actions above this line",
+f"""            action(Play{game_id})
+            {{
+                Caption = '{title}';
+                Image = NewItem;
+                ApplicationArea = All;
+                RunObject = page "{title} Game";
+            }}
+            // new-game.sh: actions above this line""")
+p = p.replace("                // new-game.sh: actionrefs above this line",
+f"""                actionref(Play{game_id}_Promoted; Play{game_id}) {{ }}
+                // new-game.sh: actionrefs above this line""")
+open(launcher, "w").write(p)
+print(f"Added {title}: page {page_id}, captions codeunit {captions_id}, enum value {ordinal}")
+PY
 
-echo "Created $DEST"
-echo "  Object IDs: $FROM-$TO"
-echo "  Next: set environmentName in .vscode/launch.json, download symbols, add a row to the README games table"
+echo "  Files: src/Games/$GAME_ID/ and Resources/html/$SLUG.html"
+echo "  Next: write the game in src/Games/$GAME_ID/game.js, add a tooltip to its launcher action, add a README row"

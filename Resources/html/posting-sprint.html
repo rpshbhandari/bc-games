@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <!-- No user-visible text here: every text comes from the PostingSprint Captions codeunit. -->
+    <div class="game" id="game" tabindex="0">
+        <header class="hud">
+            <span class="hud-item"><span data-caption="score"></span> <b id="score">0</b></span>
+            <span class="hud-item"><span data-caption="best"></span> <b id="best">0</b></span>
+            <span class="hud-item"><span data-caption="streak"></span> <b id="streak">x1</b></span>
+            <span class="hud-item lives" id="lives"></span>
+        </header>
+        <div class="desk" id="stage">
+            <button type="button" class="bin debit" id="bin-debit">
+                <span class="bin-key">&#8592;</span>
+                <span class="bin-name" data-caption="debit"></span>
+                <b class="bin-count" id="count-debit">0</b>
+            </button>
+            <div class="lane" id="lane">
+                <div class="ledger-line"></div>
+            </div>
+            <button type="button" class="bin credit" id="bin-credit">
+                <span class="bin-key">&#8594;</span>
+                <span class="bin-name" data-caption="credit"></span>
+                <b class="bin-count" id="count-credit">0</b>
+            </button>
+            <div class="overlay" id="overlay">
+                <p class="overlay-title" id="overlay-title"></p>
+                <p class="overlay-text" id="overlay-text"></p>
+                <p class="overlay-rule" data-caption="rule"></p>
+                <button type="button" id="play-again" data-message="new-game" data-caption="playAgain" hidden></button>
+            </div>
+        </div>
+        <footer class="help" data-caption="controls"></footer>
+    </div>
+</body>
+</html>

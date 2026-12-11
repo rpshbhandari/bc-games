@@ -1,0 +1,106 @@
+/* Warehouse Rush styles. Base styles for the iframe document are in starter.css. */
+.game {
+    --accent: #0078d4;
+    --floor: #eef1f4;
+    --grid: #dde3e9;
+    --shelf: #8a6d4b;
+    --shelf-top: #a98a63;
+    --dock: #ffb900;
+    --forklift: #0078d4;
+    --t0: #0078d4;
+    --t1: #ff8c00;
+    --t2: #107c10;
+    --t3: #8764b8;
+    --t4: #d13438;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 8px;
+    padding: 8px;
+    box-sizing: border-box;
+    outline: none;
+    user-select: none;
+}
+
+.game:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+
+.hud { display: flex; gap: 24px; font-size: 16px; align-items: center; }
+.lives { margin-left: auto; color: #d13438; letter-spacing: 2px; font-size: 18px; }
+
+.main { flex: 1; min-height: 0; display: flex; gap: 8px; }
+
+.stage {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--floor);
+}
+
+#board { display: block; width: 100%; height: 100%; }
+
+.orders {
+    width: 180px;
+    flex: 0 0 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.orders h3 { margin: 0; font-size: 13px; text-transform: uppercase; color: #605e5c; }
+
+.order {
+    background: #fff;
+    border: 1px solid #e1dfdd;
+    border-radius: 6px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.order.urgent { border-color: #d13438; }
+.order-items { display: flex; gap: 6px; flex-wrap: wrap; }
+.order-bar { height: 4px; background: #edebe9; border-radius: 2px; overflow: hidden; }
+.order-bar > div { height: 100%; background: var(--accent); }
+.order.urgent .order-bar > div { background: #d13438; }
+
+.chip { width: 18px; height: 18px; opacity: 1; }
+.chip.done { opacity: 0.2; }
+.chip.t0 { background: var(--t0); border-radius: 50%; }
+.chip.t1 { background: var(--t1); border-radius: 2px; }
+.chip.t2 { background: var(--t2); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.chip.t3 { background: var(--t3); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.chip.t4 { background: var(--t4); clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); }
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.88);
+    cursor: pointer;
+}
+
+.overlay[hidden] { display: none; }
+.overlay-title { margin: 0; font-size: 24px; font-weight: 600; }
+.overlay-text { margin: 0; max-width: 420px; }
+
+.overlay button {
+    padding: 6px 16px;
+    font: inherit;
+    color: #fff;
+    background: var(--accent);
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.help { color: #605e5c; font-size: 12px; }

@@ -1,7 +1,0 @@
-.alpackages/
-.snapshots/
-.vscode/rad.json
-*.app
-
-# Personal launch settings (contain tenant and sandbox)
-.vscode/launch.json

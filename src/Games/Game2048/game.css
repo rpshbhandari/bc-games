@@ -1,0 +1,178 @@
+/* Game styles. Base styles for the iframe document are in starter.css. */
+.board-area {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 4px;
+    user-select: none;
+}
+
+#game-wrapper {
+    position: relative;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: 436px;
+    background: #faf8ef;
+    padding: 18px;
+    border-radius: 8px;
+    outline: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.title {
+    font-size: 42px;
+    font-weight: 800;
+    color: #776e65;
+}
+
+.scores {
+    display: flex;
+    gap: 8px;
+}
+
+.score-box {
+    background: #bbada0;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 4px;
+    text-align: center;
+    min-width: 65px;
+}
+
+.score-box .label {
+    display: block;
+    font-size: 11px;
+    color: #eee4da;
+    font-weight: 700;
+}
+
+.score-box .label {
+    text-transform: uppercase;
+}
+
+.score-box .value {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 12px;
+    color: #776e65;
+}
+
+#undo-btn {
+    background: #8f7a66;
+    color: #f9f6f2;
+    border: none;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#undo-btn::before {
+    content: "\21B6\00a0";
+}
+
+#undo-btn:hover:not(:disabled) { background: #7f6a56; }
+
+#undo-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+#grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    grid-gap: 10px;
+    background: #bbada0;
+    padding: 10px;
+    border-radius: 6px;
+    height: 360px;
+    box-sizing: border-box;
+}
+
+.tile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 700;
+    border-radius: 4px;
+    background: rgba(238, 228, 218, 0.35);
+    color: #776e65;
+    transition: transform 0.08s ease-in-out;
+}
+
+.tile-2    { background: #eee4da; color: #776e65; }
+.tile-4    { background: #ede0c8; color: #776e65; }
+.tile-8    { background: #f2b179; color: #f9f6f2; }
+.tile-16   { background: #f59563; color: #f9f6f2; }
+.tile-32   { background: #f67c5f; color: #f9f6f2; }
+.tile-64   { background: #f65e3b; color: #f9f6f2; }
+.tile-128  { background: #edcf72; color: #f9f6f2; font-size: 24px; }
+.tile-256  { background: #edcc61; color: #f9f6f2; font-size: 24px; }
+.tile-512  { background: #edc850; color: #f9f6f2; font-size: 24px; }
+.tile-1024 { background: #edc53f; color: #f9f6f2; font-size: 20px; }
+.tile-2048 { background: #edc22e; color: #f9f6f2; font-size: 20px; }
+.tile-super{ background: #3c3a32; color: #f9f6f2; font-size: 18px; }
+
+#overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(238, 228, 218, 0.82);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+}
+
+#overlay[hidden] { display: none; }
+
+#overlay-msg {
+    font-size: 32px;
+    font-weight: 800;
+    color: #776e65;
+    margin-bottom: 16px;
+}
+
+#retry-btn {
+    background: #8f7a66;
+    color: #f9f6f2;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#focus-hint {
+    display: none;
+    margin-top: 8px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #8f7a66;
+}
+
+#game-wrapper.is-idle #focus-hint {
+    display: block;
+}
