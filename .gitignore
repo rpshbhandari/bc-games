@@ -2,6 +2,19 @@
 games/*
 !games/.gitkeep
 
+# AL build outputs and downloaded symbols (anywhere in the workspace)
+*.app
+.alpackages/
+.snapshots/
+.output/
+rad.json
+*.g.xlf
+TestResults*.xml
+
+# VS Code: personal launch settings stay local
+/.vscode/launch.json
+
 # OS / editor
 .DS_Store
+Thumbs.db
 .claude/settings.local.json

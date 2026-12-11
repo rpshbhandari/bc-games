@@ -13,6 +13,6 @@ for game in "$ROOT"/games/*/; do
   [ -f "$game/src/ControlAddIn/js/starter.js" ] || continue
   cp "$UP"/src/ControlAddIn/js/{height,keyforwarder,starter,startup}.js "$game/src/ControlAddIn/js/"
   cp "$UP"/src/ControlAddIn/css/starter.css "$game/src/ControlAddIn/css/"
-  cp "$UP"/LICENSE "$game/src/ControlAddIn/LICENSE-AL-Starter.txt"
+  "$ROOT/notices.sh" "$game"
   echo "Updated $(basename "$game") - review with: git -C \"$game\" diff"
 done

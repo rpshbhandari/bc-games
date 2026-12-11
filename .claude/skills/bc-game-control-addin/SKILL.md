@@ -17,6 +17,7 @@ Every game in `games/` is its own AL app built on **AL-Starter ControlAddIn** by
 | BC-Games repo | Tracks the workspace (template, scripts, skill, README). `games/` is ignored: each game is its own repo. |
 | `_template/` | What `new-game.sh` copies. Placeholders: `__GAME_ID__`, `__GAME_TITLE__`, `__APP_ID__`, `__ID_FROM__`, `__ID_NEXT__`, `__ID_TO__`. |
 | `new-game.sh` | Creates `games/bc-<slug>-game`, copies the starter's plumbing files from `_vendor`, fills placeholders, reserves the next free block of 8 object IDs. |
+| `notices.sh` | Writes a game's `THIRD-PARTY-NOTICES.md` from the starter's license. Called by `new-game.sh` and `update-starter.sh`. |
 | `update-starter.sh` | Pulls the starter and copies its plumbing into every game built on it. Review each game's `git diff` afterwards. |
 | `games/bc-<slug>-game/` | One app per game, each its own git repo. |
 
@@ -26,7 +27,9 @@ Start every new game with `./new-game.sh <slug> "<Title>"`. Do not hand-copy the
 
 | Path | Owner | Rule |
 | --- | --- | --- |
-| `src/ControlAddIn/js/{height,keyforwarder,starter,startup}.js`, `css/starter.css`, `LICENSE-AL-Starter.txt` | Starter | Byte-identical to `_vendor`. Do not edit; an update replaces them. Keep the license file (MIT requires it). |
+| `src/ControlAddIn/js/{height,keyforwarder,starter,startup}.js`, `css/starter.css` | Starter | Byte-identical to `_vendor`. Do not edit; an update replaces them. |
+| `LICENSE` | Game | MIT, © Rupesh Bhandari. Covers the game's own code. |
+| `THIRD-PARTY-NOTICES.md` | Generated | Starter's MIT notice, scoped to the starter files. Written by `notices.sh`; required by the starter's license, never delete. Keep it `.md`: a `.txt` in the project makes the compiler warn AL1025. |
 | `src/ControlAddIn/<Game>AddIn.ControlAddIn.al` | Game | The contract: starter members plus game procedures/events. |
 | `src/ControlAddIn/<Game>Resources.Codeunit.al` | Game | Starter's resource reader, renamed. |
 | `src/Game/js/game.js` | Game | The game. Binds the game procedures at its bottom. |
@@ -41,7 +44,8 @@ Start every new game with `./new-game.sh <slug> "<Title>"`. Do not hand-copy the
 
 - Namespace `RupeshBhandari.BCGames.<GameId>` on every `.al` file. Object names start with the GameId (`"Snake AddIn"`, `"Snake Score"`); two games installed together must not share names.
 - Stay inside the game's `idRanges`. Object types number separately, so the template uses `__ID_FROM__` for the table, host page and resources codeunit, and `__ID_NEXT__` for the leaderboard page and captions codeunit.
-- Never reuse another game's range. `new-game.sh` picks the next free block from every `games/*/app.json`; add the game to the table in `README.md`.
+- All games share the ID pool **80500–80800**. Each game gets a block of 8; 2048 has 80500–80507. Never reuse another game's range. `new-game.sh` picks the next free block from every `games/*/app.json` and refuses once the pool is full; add the game to the table in `README.md`.
+- Don't renumber a published game unless the user asks: a table that changes number loses its data (with `ForceSync`) or blocks the upgrade.
 
 ## The game contract
 
@@ -134,11 +138,17 @@ What can be checked here:
 - **Paths:** every path in `Scripts`, `StartupScript`, `RecreateScript` and `StyleSheets` exists relative to the game folder.
 - **Captions:** every `data-caption*` value and `caption('…')` key has a matching `Captions.Add`.
 - **Contract:** each `procedure` in the `controladdin` has a `window.<Name> =` binding, and each `InvokeExtensibilityMethod('<Event>'` has a matching `event`.
-- **IDs:** every object number is inside the game's `idRanges`.
+- **IDs:** every object number is inside the game's `idRanges`, and that range is inside 80500–80800.
 
 - **JS syntax:** macOS ships JavaScriptCore, so this works without node:
   `/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc -e "checkSyntax('src/Game/js/game.js')"`
 
-What this Mac can't do: compile. The AL extension's `alc` needs .NET, which isn't installed. Say so, and leave compiling to VS Code (AL: Package / F5).
+- **Compile:** no system .NET is installed, but the AL extension's own .NET runtime runs the compiler. From BC-Games, for game `<g>` (2048's `.alpackages` work for any game on the same BC version):
+  ```bash
+  "$HOME/Library/Application Support/Code/User/globalStorage/ms-dotnettools.vscode-dotnet-runtime/.dotnet/10.0.16~arm64~aspnetcore/dotnet" \
+    "$HOME/.vscode/extensions/ms-dynamics-smb.al-18.1.2842859/bin/alc.dll" \
+    /project:"$PWD/games/<g>" /packagecachepath:"$PWD/games/bc-2048-game/.alpackages" /out:<scratch dir>/<g>.app
+  ```
+  Write `/out` outside the game folder. The version numbers in both paths change when VS Code updates; find the current ones with `ls` if the command fails. Expect zero errors and zero warnings.
 
 What needs a live sandbox: height and fill offset, focus and key behaviour, Alt+Q/Esc forwarding, and how the game feels. Unless you've published and played it, say so, and tell the user what to try: open the page, click to play, use the controls, click a page action and check the game pauses, press Alt+Q while playing, resize the window, and finish a round to see the score in the FactBox. If a change doesn't show up after publishing, reload with the cache bypassed.

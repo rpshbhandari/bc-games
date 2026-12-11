@@ -1,6 +1,7 @@
 {
   "folders": [
-    { "path": "games/bc-2048-game", "name": "2048" }
+    { "path": "games/bc-2048-game", "name": "2048" },
+    { "path": ".", "name": "BC-Games (template, scripts, skill)" }
   ],
   "settings": {
     "al.enableCodeAnalysis": true

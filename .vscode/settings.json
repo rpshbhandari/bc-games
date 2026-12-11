@@ -1,0 +1,10 @@
+{
+  // In the workspace, games already appear as their own folders above.
+  "files.exclude": {
+    "games/*/": true
+  },
+  "search.exclude": {
+    "games/": true,
+    "_vendor/": true
+  }
+}

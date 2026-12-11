@@ -6,15 +6,17 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 SLUG="${1:?usage: ./new-game.sh <slug> \"<Title>\"}"
 TITLE="${2:?usage: ./new-game.sh <slug> \"<Title>\"}"
-BLOCK=8   # object IDs reserved per game
+BLOCK=8         # object IDs reserved per game
+POOL_FROM=80500 # all BC games share this ID pool
+POOL_TO=80800
 
 DEST="$ROOT/games/bc-$SLUG-game"
 [ -e "$DEST" ] && { echo "Already exists: $DEST"; exit 1; }
 
 # Next free ID block = highest "to" across all games + 1
-FROM=$(python3 - "$ROOT/games" <<'PY'
+FROM=$(python3 - "$ROOT/games" "$POOL_FROM" <<'PY'
 import json, sys, glob, os
-hi = 50147
+hi = int(sys.argv[2]) - 1
 for f in glob.glob(os.path.join(sys.argv[1], "*", "app.json")):
     with open(f, encoding="utf-8-sig") as fh:
         for r in json.load(fh).get("idRanges", []):
@@ -23,6 +25,7 @@ print(hi + 1)
 PY
 )
 TO=$((FROM + BLOCK - 1))
+[ "$TO" -le "$POOL_TO" ] || { echo "ID pool $POOL_FROM-$POOL_TO is full (next block would be $FROM-$TO)"; exit 1; }
 GAME_ID="$(echo "$TITLE" | tr -cd '[:alnum:]')"
 APP_ID="$(uuidgen | tr '[:upper:]' '[:lower:]')"
 
@@ -35,7 +38,7 @@ cp -R "$ROOT/_template" "$DEST"
 mkdir -p "$DEST/src/ControlAddIn/js" "$DEST/src/ControlAddIn/css"
 cp "$VENDOR"/js/{height,keyforwarder,starter,startup}.js "$DEST/src/ControlAddIn/js/"
 cp "$VENDOR"/css/starter.css "$DEST/src/ControlAddIn/css/"
-cp "$ROOT/_vendor/AL-StarterControlAddIn/LICENSE" "$DEST/src/ControlAddIn/LICENSE-AL-Starter.txt"
+"$ROOT/notices.sh" "$DEST"
 
 # Rename files named after the game
 find "$DEST" -depth -name '*__GAME_ID__*' | while read -r f; do
@@ -59,7 +62,9 @@ python3 - "$ROOT/BC-Games.code-workspace" "games/bc-$SLUG-game" "$TITLE" <<'PY2'
 import json, sys
 path, folder, name = sys.argv[1:]
 ws = json.load(open(path))
-ws["folders"].append({"path": folder, "name": name})
+games = [f for f in ws["folders"] if f["path"].startswith("games/")]
+rest = [f for f in ws["folders"] if not f["path"].startswith("games/")]
+ws["folders"] = games + [{"path": folder, "name": name}] + rest
 json.dump(ws, open(path, "w"), indent=2)
 PY2
 
